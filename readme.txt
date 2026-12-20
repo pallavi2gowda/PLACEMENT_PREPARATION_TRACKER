@@ -1,1 +1,1 @@
-project idea : placement preparation tracker
+git project idea : placement preparation tracker
