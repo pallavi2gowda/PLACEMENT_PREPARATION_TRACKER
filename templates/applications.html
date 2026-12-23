@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Applications</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Company Applications</h1>
+    <p>Track your placement applications</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/topics">Preparation Topics</a>
+    <a href="/mock-tests">Mock Tests</a>
+    <a href="/applications">Company Applications</a>
+</nav>
+
+<main>
+    <h2>Add Company Application</h2>
+
+    <form method="POST" action="/applications">
+        <p>
+            <label>Company Name:</label><br>
+            <input type="text" name="company_name" required>
+        </p>
+
+        <p>
+            <label>Job Role:</label><br>
+            <input type="text" name="job_role" required>
+        </p>
+
+        <p>
+            <label>Application Date:</label><br>
+            <input type="date" name="application_date" required>
+        </p>
+
+        <p>
+            <label>Status:</label><br>
+            <select name="status" required>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </p>
+
+        <button type="submit">Save Application</button>
+    </form>
+
+    <h2>Application History</h2>
+
+    {% for application in applications %}
+    <div class="card">
+        <h3>{{ application.company_name }}</h3>
+        <p>Job Role: {{ application.job_role }}</p>
+        <p>Date: {{ application.application_date }}</p>
+        <p>Status: {{ application.status }}</p>
+    </div>
+    {% else %}
+    <p>No applications added yet.</p>
+    {% endfor %}
+
+</main>
+
+</body>
+</html>

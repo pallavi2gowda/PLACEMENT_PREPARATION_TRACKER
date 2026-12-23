@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Test Scores</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Mock Test Scores</h1>
+        <p>Monitor your placement preparation performance</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/topics">Preparation Topics</a>
+        <a href="/mock-tests">Mock Tests</a>
+    </nav>
+
+    <main>
+        <h2>Record Your Mock Test</h2>
+
+        <form method="POST" action="/mock-tests">
+            <p>
+                <label>Test Name:</label><br>
+                <input type="text" name="test_name" required>
+            </p>
+
+            <p>
+                <label>Total Marks:</label><br>
+                <input type="number" name="total_marks" min="1" required>
+            </p>
+
+            <p>
+                <label>Marks Obtained:</label><br>
+                <input type="number" name="obtained_marks" min="0" required>
+            </p>
+
+            <button type="submit">Save Test Score</button>
+        </form>
+
+        <h2>Your Mock Test Records</h2>
+
+        {% for test in tests %}
+            <div class="card">
+                <h3>{{ test.test_name }}</h3>
+                <p>Total Marks: {{ test.total_marks }}</p>
+                <p>Marks Obtained: {{ test.obtained_marks }}</p>
+                <p>Percentage: {{ test.percentage }}%</p>
+            </div>
+        {% else %}
+            <p>No mock test records added yet.</p>
+        {% endfor %}
+
+    </main>
+
+</body>
+</html>

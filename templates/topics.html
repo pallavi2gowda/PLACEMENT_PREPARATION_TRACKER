@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preparation Topics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Preparation Topics</h1>
+        <p>Organize your placement preparation</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/topics">Preparation Topics</a>
+    </nav>
+
+    <main>
+        <h2>Add Preparation Topic</h2>
+
+        <form method="POST" action="/topics">
+            <p>
+                <label>Topic Name:</label><br>
+                <input type="text" name="topic" required>
+            </p>
+
+            <p>
+                <label>Category:</label><br>
+                <select name="category" required>
+                    <option value="Aptitude">Aptitude</option>
+                    <option value="Coding">Coding</option>
+                    <option value="Technical Interview">Technical Interview</option>
+                    <option value="HR Interview">HR Interview</option>
+                </select>
+            </p>
+
+            <p>
+                <label>Status:</label><br>
+                <select name="status">
+                    <option value="Not Started">Not Started</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </p>
+
+            <button type="submit">Add Topic</button>
+        </form>
+
+        <h2>Your Preparation Topics</h2>
+
+        {% for item in topics %}
+            <div class="card">
+                <h3>{{ item.topic }}</h3>
+                <p>Category: {{ item.category }}</p>
+                <p>Status: {{ item.status }}</p>
+            </div>
+        {% else %}
+            <p>No topics added yet.</p>
+        {% endfor %}
+
+    </main>
+
+</body>
+</html>

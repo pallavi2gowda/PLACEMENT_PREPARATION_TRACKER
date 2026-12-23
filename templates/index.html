@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Preparation Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>PLACEMENT PREPARATION TRACKER</h1>
+    <p>Your personal assistant for placement preparation</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/topics">Preparation Topics</a>
+    <a href="/mock-tests">Mock Tests</a>
+    <a href="/applications">Company Applications</a>
+</nav>
+
+<main>
+    <h2>Welcome to Your Placement Dashboard!</h2>
+    <p>Organize your preparation, monitor your performance and track your placement journey.</p>
+
+    <h2>Preparation Overview</h2>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Topics</h3>
+            <h1>{{ topic_count }}</h1>
+            <p>Preparation Topics Recorded</p>
+        </div>
+
+        <div class="card">
+            <h3>Mock Tests</h3>
+            <h1>{{ mock_count }}</h1>
+            <p>Tests Recorded</p>
+        </div>
+
+        <div class="card">
+            <h3>Applications</h3>
+            <h1>{{ application_count }}</h1>
+            <p>Company Applications Recorded</p>
+        </div>
+
+    </div>
+
+    <h2>Explore Modules</h2>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Preparation Topics</h3>
+            <p>Manage aptitude, coding and interview preparation topics.</p>
+            <a href="/topics">Explore Topics</a>
+        </div>
+
+        <div class="card">
+            <h3>Mock Test Scores</h3>
+            <p>Record mock test marks and monitor your performance.</p>
+            <a href="/mock-tests">View Mock Tests</a>
+        </div>
+
+        <div class="card">
+            <h3>Company Applications</h3>
+            <p>Track companies, job roles and application status.</p>
+            <a href="/applications">Track Applications</a>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <p>Placement Preparation Tracker | Stay Prepared, Stay Ahead!</p>
+</footer>
+
+</body>
+</html>
