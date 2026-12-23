@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Placement Preparation Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>PLACEMENT PREPARATION TRACKER</h1>
+    <p>Your personal assistant for placement preparation</p>
+</header>
+
+<nav>
+    <a href="/login">Login</a>
+    <a href="/signup">Sign Up</a>
+</nav>
+
+<main>
+    <h2>Student Login</h2>
+    <p>Log in to access your personal preparation dashboard and records.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <p class="flash flash-{{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/login">
+        <p>
+            <label for="email">Email Address:</label><br>
+            <input type="email" id="email" name="email" value="{{ email or '' }}" required>
+        </p>
+
+        <p>
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" required>
+        </p>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a href="/signup">Create a student account</a></p>
+</main>
+
+<footer>
+    <p>Placement Preparation Tracker | Stay Prepared, Stay Ahead!</p>
+</footer>
+
+</body>
+</html>

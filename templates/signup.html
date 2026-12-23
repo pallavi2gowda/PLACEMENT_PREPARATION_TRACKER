@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Placement Preparation Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>PLACEMENT PREPARATION TRACKER</h1>
+    <p>Your personal assistant for placement preparation</p>
+</header>
+
+<nav>
+    <a href="/login">Login</a>
+    <a href="/signup">Sign Up</a>
+</nav>
+
+<main>
+    <h2>Create Student Account</h2>
+    <p>Sign up to track your topics, mock tests and company applications privately.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <p class="flash flash-{{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/signup">
+        <p>
+            <label for="full_name">Full Name:</label><br>
+            <input type="text" id="full_name" name="full_name" value="{{ full_name or '' }}" required>
+        </p>
+
+        <p>
+            <label for="email">Email Address:</label><br>
+            <input type="email" id="email" name="email" value="{{ email or '' }}" required>
+        </p>
+
+        <p>
+            <label for="password">Password (min 6 characters):</label><br>
+            <input type="password" id="password" name="password" minlength="6" required>
+        </p>
+
+        <p>
+            <label for="confirm_password">Confirm Password:</label><br>
+            <input type="password" id="confirm_password" name="confirm_password" minlength="6" required>
+        </p>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="/login">Login here</a></p>
+</main>
+
+<footer>
+    <p>Placement Preparation Tracker | Stay Prepared, Stay Ahead!</p>
+</footer>
+
+</body>
+</html>

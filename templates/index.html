@@ -18,10 +18,26 @@
     <a href="/topics">Preparation Topics</a>
     <a href="/mock-tests">Mock Tests</a>
     <a href="/applications">Company Applications</a>
+    {% if current_user %}
+        <span class="nav-user">Hi, {{ current_user.full_name }}</span>
+        <form class="logout-form" method="POST" action="/logout">
+            <button type="submit" class="nav-logout">Logout</button>
+        </form>
+    {% endif %}
 </nav>
 
 <main>
-    <h2>Welcome to Your Placement Dashboard!</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <p class="flash flash-{{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <h2>Welcome to Your Placement Dashboard{% if current_user %}, {{ current_user.full_name }}{% endif %}!</h2>
     <p>Organize your preparation, monitor your performance and track your placement journey.</p>
 
     <h2>Preparation Overview</h2>

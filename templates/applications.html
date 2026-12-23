@@ -18,9 +18,25 @@
     <a href="/topics">Preparation Topics</a>
     <a href="/mock-tests">Mock Tests</a>
     <a href="/applications">Company Applications</a>
+    {% if current_user %}
+        <span class="nav-user">Hi, {{ current_user.full_name }}</span>
+        <form class="logout-form" method="POST" action="/logout">
+            <button type="submit" class="nav-logout">Logout</button>
+        </form>
+    {% endif %}
 </nav>
 
 <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <p class="flash flash-{{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
     <h2>Add Company Application</h2>
 
     <form method="POST" action="/applications">
