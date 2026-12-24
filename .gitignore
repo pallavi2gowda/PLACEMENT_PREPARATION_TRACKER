@@ -1,2 +1,9 @@
 __pycache__/
 *.pyc
+
+# Runtime student accounts and personal data CSV files
+data/users.csv
+data/topics.csv
+data/mock_tests.csv
+data/applications.csv
+data_backup/
